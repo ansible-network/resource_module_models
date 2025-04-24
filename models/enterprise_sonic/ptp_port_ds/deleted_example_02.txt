@@ -1,0 +1,29 @@
+# Using deleted
+#
+# Before State:
+# -------------
+#
+# sonic# show running-configuration ptp | grep "ptp port"
+# ptp port add Ethernet0 role slave local-priority 100
+# ptp port add Ethernet4 role master local-priority 90
+# ptp port master-table Ethernet0 add 1.1.1.1
+# ptp port master-table Ethernet0 add 1.1.1.2
+# sonic#
+
+- name: Delete specified PTP configurations
+  dellemc.enterprise_sonic.sonic_ptp_port_ds:
+    config:
+      - interface: 'Ethernet0'
+        role: 'slave'
+        localpriority: 100
+        unicasttable:
+          - '1.1.1.1'
+          - '1.1.1.2'
+    state: deleted
+
+# After State:
+# ------------
+#
+# sonic# show running-configuration ptp
+# ptp port add Ethernet4 role master local-priority 90
+# sonic#
