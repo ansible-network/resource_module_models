@@ -1,0 +1,28 @@
+# Using replaced
+#
+# Before state:
+#----------------
+#
+# show running-configuration evpn-mh
+#
+# evpn esi-multihoming
+#  mac-holdtime 1080
+#  neigh-holdtime 1080
+#  startup-delay 300
+#  df-election-time: 3
+
+- name: Replace specific option from evpn_esi_multihome configuration
+  sonic_evpn_esi_multihome:
+    config:
+        neigh_holdtime: 200
+        df_election_time: 600
+    state: replaced
+
+# After State:
+#--------------
+#
+# show running-configuration evpn-mh
+#
+# evpn esi-multihoming
+#  neigh-holdtime 200
+#  df-election-time: 600

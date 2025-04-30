@@ -1,0 +1,25 @@
+# Using deleted
+#
+# Before state:
+#---------------
+#
+# show running-configuration evpn-mh
+#
+# evpn esi-multihoming
+#  mac-holdtime 1080
+#  neigh-holdtime 1080
+#  startup-delay 300
+#  df-election-time 3
+
+- name: Delete soecific option from evpn_esi_multihome configuration
+  sonic_evpn_esi_multihome:
+    config: {}
+    state: deleted
+
+# After State:
+#--------------
+#
+# show running-configuration evpn-mh
+#
+#
+# 
