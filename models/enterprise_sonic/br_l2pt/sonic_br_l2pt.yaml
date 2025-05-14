@@ -1,0 +1,61 @@
+GENERATOR_VERSION: '1.0'
+NETWORK_OS: sonic
+RESOURCE: br_l2pt
+COPYRIGHT: Copyright 2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+DOCUMENTATION: |
+    module: sonic_br_l2pt
+    version_added: '3.1.0'
+    notes:
+      - Tested against Enterprise SONiC Distribution by Dell Technologies.
+      - Supports C(check_mode).
+    short_description: Manage L2PT configurations on SONiC
+    description:
+      - This module provides configuration management of L2PT parameters
+        on devices running SONiC. 
+    author: Allen Ting (allen.ting@dell.com)
+    options:
+      config:
+        description: A list of L2PT configurations.
+        type: list
+        elements: dict
+        suboptions:
+          name:
+            description: Interface name for L2PT configuration.
+            type: str
+            required: true
+          bridge_l2pt_params:
+            description: VLAN ID list per supported Layer 2 protocol.
+            type: list
+            elements: dict
+            suboptions:
+              protocol:
+                description: L2 protocol.
+                type: str
+                required: true
+                choices: ['LLDP', 'LACP', 'STP', 'CDP']
+              vlan_ids:
+                description:
+                  - List of VLAN IDs on which the L2 Protocol packets are to be tunneled.
+                  - Ranges can be specified in the list of VLAN IDs using the delimiter '-'.
+                type: list
+                elements: str
+      state:
+        description:
+          - The state of the configuration after module completion.
+        type: str
+        choices:
+          - merged
+          - deleted
+          - replaced
+          - overridden
+        default: merged
+EXAMPLES:
+  - merged_example_01.txt
+  - merged_example_02.txt
+  - deleted_example_01.txt
+  - deleted_example_02.txt
+  - deleted_example_03.txt
+  - deleted_example_04.txt
+  - deleted_example_05.txt
+  - replaced_example_01.txt
+  - overridden_example_01.txt

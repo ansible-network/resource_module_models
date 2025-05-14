@@ -1,0 +1,49 @@
+# Using "deleted" state
+#
+# Before state:
+# -------------
+# sonic# show running-configuration interface Ethernet 0
+# !
+# interface Ethernet0
+#  mtu 9100
+#  speed 400000
+#  fec RS
+#  unreliable-los auto
+#  no shutdown
+#  switchport l2proto-tunnel lacp Vlan 10-12
+#  switchport l2proto-tunnel cdp Vlan 20,40-60
+#  switchport l2proto-tunnel stp Vlan 25-26
+# sonic# show running-configuration interface Ethernet 8
+# !
+# interface Ethernet8
+#  mtu 9100
+#  speed 400000
+#  fec RS
+#  unreliable-los auto
+#  no shutdown
+#  switchport l2proto-tunnel lldp Vlan 100
+#  switchport l2proto-tunnel stp Vlan 100-150
+
+  - name: Delete all interface L2PT configurations
+    dellemc.enterprise_sonic.sonic_br_l2pt:
+      config:
+      state: deleted
+
+# After state:
+# ------------
+# sonic# show running-configuration interface Ethernet0
+# !
+# interface Ethernet0
+#  mtu 9100
+#  speed 400000
+#  fec RS
+#  unreliable-los auto
+#  no shutdown
+# sonic# show running-configuration interface Ethernet 8
+# !
+# interface Ethernet8
+#  mtu 9100
+#  speed 400000
+#  fec RS
+#  unreliable-los auto
+#  no shutdown
