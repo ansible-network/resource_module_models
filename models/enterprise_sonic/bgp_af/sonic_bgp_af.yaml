@@ -144,6 +144,20 @@ DOCUMENTATION: |
                       description:
                         - Specify the count of the ebgp multi paths count.
                       type: int
+                backup_paths:
+                  description:
+                    - BGP backup path options (bestpath backup [install]).
+                    - Valid only for IPv4 and IPv6 unicast address families.
+                  type: dict
+                  options:
+                    compute:
+                      description:
+                        - Enable computation of backup paths.
+                      type: bool
+                    install:
+                      description:
+                        - Install the computed backup paths in the forwarding table. Requires compute.
+                      type: bool
                 rd:
                   description:
                     - Specifies the route distiguisher to be used by the VRF instance.
