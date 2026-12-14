@@ -1,0 +1,56 @@
+# Using "deleted" state
+#
+# Before state:
+# -------------
+#
+# sonic# show running-configuration sr
+# segment-routing
+#  !
+#  srv6
+#   !
+#   locator LOC1
+#    prefix fc00:1::/32
+#    description plane-a
+#    format usid-f3216
+#    !
+#    static
+#     !
+#     sid fc00:1:1::/48
+#      behavior un
+#      enable
+#     !
+#     sid fc00:1:2::/48
+#      behavior un
+#      enable
+#   !
+#   locator LOC2
+#    prefix fc00:2::/32
+
+- name: Delete a description, a SID and a locator
+  dellemc.enterprise_sonic.sonic_srv6:
+    config:
+      locators:
+        - name: LOC1
+          description: plane-a
+          static_sids:
+            - prefix: fc00:1:2::/48
+        - name: LOC2
+    state: deleted
+
+# After state:
+# ------------
+#
+# sonic# show running-configuration sr
+# segment-routing
+#  !
+#  srv6
+#   !
+#   locator LOC1
+#    prefix fc00:1::/32
+#    format usid-f3216
+#    !
+#    static
+#     !
+#     sid fc00:1:1::/48
+#      behavior un
+#      enable

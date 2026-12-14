@@ -1,0 +1,37 @@
+# Using "overridden" state
+#
+# Before state:
+# -------------
+#
+# sonic# show running-configuration sr
+# segment-routing
+#  !
+#  srv6
+#   !
+#   locator LOC1
+#    prefix fc00:1::/32
+#    format usid-f3216
+#   !
+#   locator LOC2
+#    prefix fc00:2::/32
+
+- name: Override all SRv6 configuration
+  dellemc.enterprise_sonic.sonic_srv6:
+    config:
+      locators:
+        - name: LOC3
+          prefix: fc00:3::/32
+          format: usid_f3216
+    state: overridden
+
+# After state:
+# ------------
+#
+# sonic# show running-configuration sr
+# segment-routing
+#  !
+#  srv6
+#   !
+#   locator LOC3
+#    prefix fc00:3::/32
+#    format usid-f3216

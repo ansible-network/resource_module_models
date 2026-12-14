@@ -1,0 +1,42 @@
+# Using "merged" state
+#
+# Before state:
+# -------------
+#
+# sonic# show running-configuration sr
+# (No SRv6 configuration present)
+
+- name: Merge SRv6 configuration
+  dellemc.enterprise_sonic.sonic_srv6:
+    config:
+      locators:
+        - name: LOC1
+          prefix: fc00:1::/32
+          description: plane-a
+          format: usid_f3216
+          static_sids:
+            - prefix: fc00:1:1::/48
+              behavior: un
+              decap_dscp_mode: pipe
+              enable: true
+    state: merged
+
+# After state:
+# ------------
+#
+# sonic# show running-configuration sr
+# segment-routing
+#  !
+#  srv6
+#   !
+#   locator LOC1
+#    prefix fc00:1::/32
+#    description plane-a
+#    format usid-f3216
+#    !
+#    static
+#     !
+#     sid fc00:1:1::/48
+#      behavior un
+#      decap-dscp-mode pipe
+#      enable
