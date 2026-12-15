@@ -160,6 +160,11 @@ DOCUMENTATION: |
                   description:
                     - Specify a neighbor as a route server client.
                   type: bool
+                tx_add_paths:
+                  description:
+                    - Use addpath to advertise additional paths to the neighbor.
+                  type: str
+                  choices: ['tx_all_paths', 'tx_best_path_per_as', 'tx_all_backup_paths', 'tx_best_and_backup_paths']
     state:
       description:
         - Specifies the operation to be performed on the BGP process configured on the device.
