@@ -1,0 +1,30 @@
+# Using "deleted" state
+#
+# Before state:
+# -------------
+#
+# sonic# show running-configuration sr
+# segment-routing
+#  !
+#  srv6
+#   !
+#   locator LOC1
+#    prefix fc00:1::/32
+#    format usid-f3216
+#    !
+#    static
+#     !
+#     sid fc00:1:1::/48
+#      behavior un
+#      enable
+
+- name: Delete all SRv6 configuration
+  dellemc.enterprise_sonic.sonic_srv6:
+    config:
+    state: deleted
+
+# After state:
+# ------------
+#
+# sonic# show running-configuration sr
+# (No SRv6 configuration present)
